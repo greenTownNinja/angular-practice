@@ -1,0 +1,12 @@
+<div class="summary">
+  @if (items().length === 0) {
+    <p>Cart is empty.</p>
+  } @else {
+    <ul>
+      @for (item of items(); track $index) {
+        <li>{{ item.name }} — ${{ item.price }}</li>
+      }
+    </ul>
+  }
+  <p><strong>Total: ${{ total() }}</strong></p>
+</div>

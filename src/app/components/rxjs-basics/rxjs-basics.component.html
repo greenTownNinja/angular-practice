@@ -1,0 +1,80 @@
+<section class="demo">
+  <h2>5.2 RxJS Basics</h2>
+
+  <div class="block">
+    <h3>A) Observable + Subscription</h3>
+    <p class="hint"><code>interval(1000)</code> is cold — nothing happens until subscribed.</p>
+    <div class="row">
+      <button type="button" (click)="start()" [disabled]="running()">Subscribe (start)</button>
+      <button type="button" (click)="stop()" [disabled]="!running()">Unsubscribe (stop)</button>
+      <span class="value">ticks: {{ ticks() }}</span>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>B) Subject — no replay</h3>
+    <p class="hint">Subscriber B only sees events emitted <em>after</em> it subscribes.</p>
+    <div class="row">
+      <button type="button" (click)="emitEvent()">Emit event</button>
+      <button type="button" (click)="subscribeLate()" [disabled]="lateSubscribed()">Subscribe B (late)</button>
+    </div>
+    <div class="columns">
+      <div>
+        <strong>Subscriber A (from start)</strong>
+        <ul class="log">
+          @for (msg of logA(); track $index) {
+            <li>{{ msg }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <strong>Subscriber B (late)</strong>
+        <ul class="log">
+          @if (!lateSubscribed()) {
+            <li class="muted">not subscribed yet</li>
+          }
+          @for (msg of logB(); track $index) {
+            <li>{{ msg }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>C) BehaviorSubject — replays current value</h3>
+    <p class="hint">Unlike the Subject above, a new subscriber immediately gets the last value.</p>
+    <div class="row">
+      <button type="button" (click)="setColor('blue')">Set blue</button>
+      <button type="button" (click)="setColor('green')">Set green</button>
+      <button type="button" (click)="setColor('red')">Set red</button>
+      <span class="value">current color: <strong>{{ currentColor() }}</strong></span>
+    </div>
+    <button type="button" (click)="subscribeLateToColor()">Subscribe now (late)</button>
+    @if (lateColorSnapshot()) {
+      <p class="snapshot">{{ lateColorSnapshot() }}</p>
+    }
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>D) Operators: debounceTime, map, filter, switchMap</h3>
+    <p class="hint">
+      Type fast — <code>switchMap</code> cancels the previous in-flight (artificially delayed) search
+      whenever a newer term arrives, so only the latest term's results ever appear.
+    </p>
+    <input type="text" placeholder="Search frameworks…" (input)="onSearchInput($any($event.target).value)" />
+    <ul class="results">
+      @for (item of results$ | async; track item) {
+        <li>{{ item }}</li>
+      } @empty {
+        <li class="muted">no matches</li>
+      }
+    </ul>
+  </div>
+</section>

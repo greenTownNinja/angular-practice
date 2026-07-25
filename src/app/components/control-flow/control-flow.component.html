@@ -1,0 +1,122 @@
+<!-- ============================================================
+  MODULE 1.5 — Control Flow
+
+  &#64;if / &#64;else if / &#64;else   → conditional rendering
+  &#64;for + track             → list rendering (track is required)
+  &#64;empty                   → shown when &#64;for array is empty
+  &#64;switch / &#64;case          → multi-branch conditional
+  ============================================================ -->
+
+<section class="card">
+  <h2>1.5 — Control Flow</h2>
+
+  <!-- ── DEMO 1: @if / @else if / @else ───────────────────── -->
+  <div class="demo-block">
+    <h3><code>&#64;if</code> — Conditional Rendering</h3>
+
+    <button class="btn" (click)="isLoggedIn = !isLoggedIn">
+      Toggle Login (currently: {{ isLoggedIn ? 'Logged in' : 'Logged out' }})
+    </button>
+
+    <!-- @if renders this block only when isLoggedIn is truthy -->
+    @if (isLoggedIn) {
+      <p class="status success">✅ Welcome back, Viswa! You are logged in.</p>
+    } @else {
+      <p class="status warning">⚠️ You are not logged in. Please sign in.</p>
+    }
+
+    <hr class="mini" />
+
+    <!-- @if + @else if + @else — grade example -->
+    <p class="label">Score: <strong>{{ score }}</strong></p>
+    <input type="range" [(ngModel)]="score" min="0" max="100" name="score" />
+
+    @if (score >= 90) {
+      <p class="grade a">Grade: A — Excellent!</p>
+    } @else if (score >= 75) {
+      <p class="grade b">Grade: B — Good</p>
+    } @else if (score >= 60) {
+      <p class="grade c">Grade: C — Average</p>
+    } @else if (score >= 50) {
+      <p class="grade c">Grade: D — Above Average</p>
+    }@else {
+      <p class="grade f">Grade: F — Needs Improvement</p>
+    }
+  </div>
+
+  <!-- ── DEMO 2: @for + track + @empty ────────────────────── -->
+  <div class="demo-block">
+    <h3><code>&#64;for</code> — List Rendering</h3>
+    <p class="hint">
+      <code>track item.id</code> is required — it uniquely identifies each item
+      so Angular can update only the changed DOM node, not re-render the whole list.
+    </p>
+
+    <ul class="skill-list">
+      <!--
+        @for exposes these implicit variables:
+          $index  — 0-based position
+          $first  — true for first item
+          $last   — true for last item
+          $even / $odd — alternating rows
+          $count  — total number of items
+      -->
+      @for (skill of skills; track skill.id) {
+        <li [class.done]="skill.done" [class.even]="$even">
+          <span class="idx">{{ $index + 1 }}.</span>
+          <span class="skill-name">{{ skill.name }}</span>
+          @if (skill.done) { <span class="tag">✅ done</span> }
+          @if ($last) { <span class="tag last">← last {{$even ? "even" : "odd"}}</span> }
+          <button class="remove-btn" (click)="removeSkill(skill.id)">✕</button>
+        </li>
+      } @empty {
+        <!-- @empty renders only when the array has zero items -->
+        <li class="empty-msg">No skills yet — add one below!</li>
+      }
+    </ul>
+
+    <div class="add-row">
+      <input type="text" [(ngModel)]="newSkill" name="newSkill"
+             placeholder="Add a skill…"
+             (keydown.enter)="addSkill()" />
+      <button class="btn" (click)="addSkill()">Add</button>
+    </div>
+    <p class="hint">Total: {{ skills.length }} skill(s). Delete all to see <code>&#64;empty</code>.</p>
+  </div>
+
+  <!-- ── DEMO 3: @switch / @case / @default ────────────────── -->
+  <div class="demo-block">
+    <h3><code>&#64;switch</code> — Multi-branch</h3>
+
+    <div class="tab-bar">
+      <button [class.active]="selectedTab === 'home'"    (click)="selectedTab = 'home'">Home</button>
+      <button [class.active]="selectedTab === 'about'"   (click)="selectedTab = 'about'">About</button>
+      <button [class.active]="selectedTab === 'contact'" (click)="selectedTab = 'contact'">Contact</button>
+    </div>
+
+    @switch (selectedTab) {
+      @case ('home') {
+        <div class="tab-content">🏠 <strong>Home</strong> — Welcome to the home tab.</div>
+      }
+      @case ('about') {
+        <div class="tab-content">ℹ️ <strong>About</strong> — This is a practice Angular app.</div>
+      }
+      @case ('contact') {
+        <div class="tab-content">📬 <strong>Contact</strong> — reach out at viswa&#64;example.com</div>
+      }
+      @default {
+        <div class="tab-content">Unknown tab.</div>
+      }
+    }
+  </div>
+
+</section>
+
+<!-- ── EXPERIMENT GUIDE ─────────────────────────────────────────
+  1. Drag the score slider → grade label changes through @else if chain
+  2. Delete all skills → list disappears and @empty message appears
+  3. Add a new skill via input + Enter or the Add button
+  4. Remove FormsModule from imports[] → [(ngModel)] on the slider breaks
+  5. Change `track skill.id` to `track $index` — works but is less optimal
+     (Angular can't tell if an item moved vs. was replaced)
+────────────────────────────────────────────────────────────────── -->

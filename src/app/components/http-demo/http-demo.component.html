@@ -1,0 +1,42 @@
+<section class="demo">
+  <h2>4.3 HttpClient</h2>
+  <p class="hint">
+    <code>PostsService</code> injects <code>HttpClient</code> and returns typed Observables. Data comes
+    from the public JSONPlaceholder API (POST is faked server-side but echoes a real response).
+  </p>
+
+  <div class="block">
+    <h3>GET — typed list</h3>
+    <button type="button" (click)="load()" [disabled]="loading()">
+      {{ loading() ? 'Loading…' : 'Load posts' }}
+    </button>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    @if (posts().length) {
+      <ul class="posts">
+        @for (post of posts(); track post.id) {
+          <li>
+            <strong>#{{ post.id }} — {{ post.title }}</strong>
+            <span>{{ post.body }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>POST — create one</h3>
+    <input [(ngModel)]="title" placeholder="Title" />
+    <textarea [(ngModel)]="body" placeholder="Body" rows="2"></textarea>
+    <button type="button" (click)="create()">Create post</button>
+
+    @if (created(); as post) {
+      <p class="created">Server returned new post with id <strong>{{ post.id }}</strong>: "{{ post.title }}"</p>
+    }
+  </div>
+</section>

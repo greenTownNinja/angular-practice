@@ -1,0 +1,20 @@
+<!-- CHILD — reads inputs as signals by calling them: label(), rating() -->
+<div class="rating-card">
+  <!-- label() — input signal, called like a function in the template -->
+  <h4>{{ label() }}</h4>
+
+  <div class="stars" (mouseleave)="onLeave()">
+    @for (star of starsArray(); track star) {
+      <span
+        class="star"
+        [class]="starState(star)"
+        (click)="setRating(star)"
+        (mouseenter)="onHover(star)"
+      >★</span>
+    }
+  </div>
+
+  <!-- summary is a computed() — updates whenever label() or rating() changes -->
+  <p class="summary">{{ summary() }}</p>
+  <p class="hint">{{ rating() }} / {{ maxStars() }} stars selected</p>
+</div>

@@ -1,0 +1,95 @@
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #fafafa;
+  border-right: 1px solid #e0e0e0;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.brand h1 {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+}
+
+.brand p {
+  margin: 0 0 1rem;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.chapter {
+  margin-bottom: 0.25rem;
+}
+
+.chapter-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0.5rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.chapter-btn:hover {
+  background: #eee;
+}
+
+.chapter-btn.open {
+  color: #1976d2;
+}
+
+.caret {
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.modules {
+  list-style: none;
+  margin: 0.15rem 0 0.5rem;
+  padding: 0 0 0 0.5rem;
+  border-left: 2px solid #e0e0e0;
+}
+
+.modules li {
+  margin: 0;
+}
+
+.modules a {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  margin: 0.1rem 0;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #444;
+  font-size: 0.85rem;
+}
+
+.modules a:hover {
+  background: #eee;
+}
+
+.modules a.active {
+  background: #e3f2fd;
+  color: #1976d2;
+  font-weight: 600;
+}
+
+/* Content panel */
+.content {
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}

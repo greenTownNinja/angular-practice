@@ -1,0 +1,79 @@
+<section class="demo">
+  <h2>6.4 Custom Validators</h2>
+  <p class="hint">
+    Three kinds: a <strong>sync field validator</strong> (password strength), a
+    <strong>sync cross-field validator</strong> on the group (passwords must match), and an
+    <strong>async validator</strong> (username-taken check with a simulated network delay).
+  </p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <div class="field">
+      <label for="username">Username (try "admin" or "root" — reserved)</label>
+      <input id="username" formControlName="username" />
+      @if (username.pending) {
+        <span class="pending">checking availability…</span>
+      }
+      @if (username.invalid && (username.touched || username.dirty) && !username.pending) {
+        <p class="error">
+          @if (username.errors?.['required']) {
+            Username is required.
+          } @else if (username.errors?.['minlength']) {
+            Needs at least 3 characters.
+          } @else if (username.errors?.['usernameTaken']) {
+            That username is already taken.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password (needs a number and an uppercase letter)</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (password.invalid && (password.touched || password.dirty)) {
+        <p class="error">
+          @if (password.errors?.['required']) {
+            Password is required.
+          } @else if (password.errors?.['passwordStrength']) {
+            Needs
+            @if (!password.errors?.['passwordStrength'].hasNumber) {
+              a number
+            }
+            @if (!password.errors?.['passwordStrength'].hasNumber && !password.errors?.['passwordStrength'].hasUpper) {
+              and
+            }
+            @if (!password.errors?.['passwordStrength'].hasUpper) {
+              an uppercase letter
+            }.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" type="password" formControlName="confirmPassword" />
+      @if (form.errors?.['passwordsMismatch'] && (confirmPassword.touched || confirmPassword.dirty)) {
+        <p class="error">Passwords don't match.</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="form.invalid || form.pending">
+      {{ form.pending ? 'Checking…' : 'Create account' }}
+    </button>
+  </form>
+
+  <div class="block">
+    <h3>Live state</h3>
+    <p class="value">
+      form valid: {{ form.valid }} · pending: {{ form.pending }} · username status:
+      {{ username.status }}
+    </p>
+  </div>
+
+  @if (submitted(); as result) {
+    <div class="block success">
+      <h3>Submitted</h3>
+      <p>Account created for username in the form.</p>
+    </div>
+  }
+</section>

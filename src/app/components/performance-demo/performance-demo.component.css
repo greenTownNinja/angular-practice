@@ -1,0 +1,50 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+  max-width: 620px;
+}
+
+.value {
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cols {
+  display: flex;
+  gap: 2rem;
+}
+
+.cols > div {
+  min-width: 220px;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0 0 0.3rem;
+}
+
+.optimized-img {
+  border-radius: 8px;
+  display: block;
+}

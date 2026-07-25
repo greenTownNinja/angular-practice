@@ -1,0 +1,33 @@
+<section class="demo">
+  <h2>8.2 Dynamic Components</h2>
+  <p class="hint">
+    None of the widgets below appear anywhere in this template as tags — they're created entirely
+    from the class via <code>ViewContainerRef.createComponent()</code>, with inputs set through
+    <code>setInput()</code> and the output subscribed to like any Observable.
+  </p>
+
+  <div class="controls">
+    <button type="button" (click)="showAlert('info')">Show info alert</button>
+    <button type="button" (click)="showAlert('warning')">Show warning alert</button>
+    <button type="button" (click)="showAlert('error')">Show error alert</button>
+    <button type="button" (click)="showCounter()">Show counter widget</button>
+    <button type="button" (click)="clearHost()">Clear</button>
+  </div>
+
+  <div class="host-frame">
+    <!-- The anchor: an empty ng-container read as a ViewContainerRef. -->
+    <ng-container #host></ng-container>
+    @if (log().length === 0) {
+      <p class="placeholder">(nothing created yet — click a button above)</p>
+    }
+  </div>
+
+  <div class="block">
+    <h3>Log</h3>
+    <ul class="log">
+      @for (entry of log(); track $index) {
+        <li>{{ entry }}</li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<div class="layout">
+  <aside class="sidebar">
+    <header class="brand">
+      <h1>Angular Practice 🧪</h1>
+      <p>Working through the plan, one module at a time.</p>
+    </header>
+
+    <nav>
+      @for (chapter of chapters; track chapter.id) {
+        <div class="chapter">
+          <button
+            type="button"
+            class="chapter-btn"
+            [class.open]="expanded() === chapter.id"
+            (click)="toggle(chapter.id)"
+          >
+            <span>{{ chapter.label }}</span>
+            <span class="caret">{{ expanded() === chapter.id ? '▾' : '▸' }}</span>
+          </button>
+
+          @if (expanded() === chapter.id) {
+            <ul class="modules">
+              @for (module of chapter.modules; track module.id) {
+                <li>
+                  <a [routerLink]="module.path" routerLinkActive="active">{{ module.label }}</a>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

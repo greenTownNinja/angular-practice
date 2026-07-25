@@ -1,0 +1,45 @@
+<section class="demo">
+  <h2>6.3 Dynamic Forms &amp; FormArray</h2>
+  <p class="hint">
+    <code>skills</code> is a <code>FormArray</code> of <code>FormGroup</code>s — rows are pushed and
+    removed at runtime with <code>push()</code>/<code>removeAt()</code>, and the array's own
+    <code>valid</code>/<code>value</code> roll up from whatever rows currently exist.
+  </p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <div formArrayName="skills" class="rows">
+      @for (row of skills.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="row">
+          <input formControlName="name" placeholder="Skill (e.g. Angular)" />
+          <select formControlName="level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Expert">Expert</option>
+          </select>
+          <button type="button" (click)="removeSkill(i)" [disabled]="skills.length === 1">
+            Remove
+          </button>
+          @if (row.controls.name.invalid && row.controls.name.touched) {
+            <span class="error">Required</span>
+          }
+        </div>
+      }
+    </div>
+
+    <button type="button" (click)="addSkill()">+ Add skill</button>
+
+    <button type="submit" [disabled]="form.invalid">Submit</button>
+  </form>
+
+  <div class="block">
+    <h3>Live state</h3>
+    <p class="value">rows: {{ skills.length }} · array valid: {{ skills.valid }} · form valid: {{ form.valid }}</p>
+  </div>
+
+  @if (submitted(); as result) {
+    <div class="block success">
+      <h3>Submitted</h3>
+      <pre>{{ result | json }}</pre>
+    </div>
+  }
+</section>

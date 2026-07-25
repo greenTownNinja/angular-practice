@@ -1,0 +1,32 @@
+<section class="demo">
+  <h2>5.4 Typeahead Search</h2>
+  <p class="hint">
+    The classic exercise: a signal-backed input, bridged to an Observable via
+    <code>toObservable()</code>, piped through <code>debounceTime</code> →
+    <code>distinctUntilChanged</code> → <code>switchMap</code> into a real
+    <code>HttpClient</code> call against the public Datamuse word-suggestion API.
+  </p>
+
+  <input [(ngModel)]="searchTerm" placeholder="Start typing a word (e.g. uni, cat, prog)…" />
+
+  @if (loading()) {
+    <p class="status">Searching…</p>
+  }
+
+  @if (error()) {
+    <p class="status error">{{ error() }}</p>
+  }
+
+  <ul class="results">
+    @for (item of results(); track item.word) {
+      <li>
+        <strong>{{ item.word }}</strong>
+        <span>score {{ item.score }}</span>
+      </li>
+    } @empty {
+      @if (!loading() && searchTerm().trim().length >= 2) {
+        <li class="muted">no suggestions</li>
+      }
+    }
+  </ul>
+</section>

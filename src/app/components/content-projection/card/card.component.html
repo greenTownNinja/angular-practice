@@ -1,0 +1,9 @@
+<div class="card">
+  @if (title()) {
+    <h3 class="card-title">{{ title() }}</h3>
+  }
+  <div class="card-body">
+    <!-- Single-slot projection: whatever the caller puts between <app-card> tags lands here. -->
+    <ng-content />
+  </div>
+</div>

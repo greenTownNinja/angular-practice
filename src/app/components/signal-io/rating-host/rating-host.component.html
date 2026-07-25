@@ -1,0 +1,76 @@
+<!-- ============================================================
+  MODULE 2.2 — Signal Inputs / Outputs
+
+  input()   → [label]="..."         read with label() in child
+  model()   → [(rating)]="signal"   two-way, replaces @Input+@Output pair
+  output()  → (hovered)="handler"   same usage as @Output
+  ============================================================ -->
+
+<section class="card">
+  <h2>2.2 — Signal Inputs / Outputs</h2>
+
+  <div class="comparison">
+    <div class="col">
+      <h3>Old way (decorators)</h3>
+      <pre class="code">&#64;Input() label!: string;
+&#64;Output() toggle = new EventEmitter();</pre>
+    </div>
+    <div class="col">
+      <h3>New way (signals)</h3>
+      <pre class="code">label = input.required&lt;string&gt;();
+toggle = output();</pre>
+    </div>
+  </div>
+
+  <!-- Three rating-card children.
+       [label]    → input()          (one-way, read-only in child)
+       [maxStars] → input() with default
+       [(rating)] → model()          (two-way — parent signal stays in sync)
+       (hovered)  → output()         (event from child to parent)  -->
+  <div class="cards-row">
+    <app-rating-card
+      label="Course Quality"
+      [(rating)]="courseRating"
+      (hovered)="onHovered($event)"
+    />
+
+    <app-rating-card
+      label="Mentor"
+      [(rating)]="mentorRating"
+      [maxStars]="3"
+      (hovered)="onHovered($event)"
+    />
+
+    <app-rating-card
+      label="Content"
+      [(rating)]="contentRating"
+      [maxStars]="12"
+      (hovered)="onHovered($event)"
+    />
+  </div>
+
+  <!-- Parent reads its own signals with () to display live state -->
+  <div class="summary-panel">
+    <h3>Parent signal state</h3>
+    <p>Course:  <strong>{{ courseRating() }}</strong></p>
+    <p>Mentor:  <strong>{{ mentorRating() }}</strong></p>
+    <p>Content: <strong>{{ contentRating() }}</strong></p>
+    <p>Average: <strong>{{ average }}</strong></p>
+    @if (lastHovered()) {
+      <p class="hover-log">⬆️ Child hovered star {{ lastHovered() }} via output()</p>
+    }
+  </div>
+</section>
+
+<!-- ── EXPERIMENT GUIDE ─────────────────────────────────────────
+  1. Click stars in any card → parent's signal (courseRating etc.) updates live
+     because model() two-way-binds child ↔ parent signal.
+  2. Hover stars → (hovered) output fires → parent's lastHovered signal updates.
+  3. Mentor card has [maxStars]="3" — input() with a value overriding the default.
+  4. In rating-card.component.ts, try changing:
+       input.required<string>()  →  input<string>('Untitled')
+     Now label has a default — no longer required.
+  5. KEY DIFFERENCE from @Input:
+     - @Input() label = '' → just a plain string, can't use in computed()
+     - input() label      → a Signal<string>, works in computed() and effect()
+────────────────────────────────────────────────────────────────── -->

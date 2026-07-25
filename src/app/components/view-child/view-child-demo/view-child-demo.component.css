@@ -1,0 +1,27 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.greeting {
+  font-weight: bold;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}

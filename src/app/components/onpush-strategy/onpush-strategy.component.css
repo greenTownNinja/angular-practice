@@ -1,0 +1,35 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+  max-width: 600px;
+}
+
+.pair {
+  display: flex;
+  gap: 2rem;
+}
+
+.label {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}

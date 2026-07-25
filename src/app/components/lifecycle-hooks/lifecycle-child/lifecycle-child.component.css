@@ -1,0 +1,16 @@
+.child {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+
+.child p {
+  margin: 0 0 0.4rem;
+}
+
+.projected {
+  border-top: 1px dashed #ccc;
+  padding-top: 0.4rem;
+  color: #666;
+  font-size: 0.85rem;
+}

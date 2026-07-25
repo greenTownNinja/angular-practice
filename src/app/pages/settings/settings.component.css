@@ -1,0 +1,21 @@
+.page {
+  padding: 0.5rem 0;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.settings-tabs a {
+  text-decoration: none;
+  color: #333;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.settings-tabs a.active {
+  background: #e0e0e0;
+  font-weight: bold;
+}

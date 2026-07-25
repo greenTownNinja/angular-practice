@@ -1,0 +1,4 @@
+<div class="stopwatch">
+  <span class="time">{{ (elapsedMs() / 1000).toFixed(1) }}s</span>
+  <span class="status">{{ running() ? 'running' : 'paused' }}</span>
+</div>

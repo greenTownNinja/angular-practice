@@ -1,0 +1,15 @@
+<div class="panel">
+  <header class="panel-header">
+    <!-- Named slot: only content marked [panel-header] goes here. -->
+    <ng-content select="[panel-header]" />
+  </header>
+
+  <div class="panel-body">
+    <!-- Default slot: anything left over (not matched by a select) falls through here. -->
+    <ng-content />
+  </div>
+
+  <footer class="panel-footer">
+    <ng-content select="[panel-footer]" />
+  </footer>
+</div>

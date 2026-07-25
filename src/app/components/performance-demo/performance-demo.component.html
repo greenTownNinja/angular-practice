@@ -1,0 +1,84 @@
+<section class="demo">
+  <h2>8.5 Performance</h2>
+
+  <div class="block">
+    <h3>A) track: identity vs index</h3>
+    <p class="hint">
+      Click a row to "expand" it (local component state, unrelated to the data) in both lists, then
+      Shuffle. The <code>track item.id</code> list keeps the expanded state attached to the right
+      person. The <code>track $index</code> list leaves it at the same <em>position</em> — Angular
+      reused the DOM node/component instance for whatever data now sits at that index.
+    </p>
+    <button type="button" (click)="shuffle()">Shuffle</button>
+    <div class="cols">
+      <div>
+        <p class="label">track item.id (correct)</p>
+        @for (item of items(); track item.id) {
+          <app-item-row [item]="item" />
+        }
+      </div>
+      <div>
+        <p class="label">track $index (the bug)</p>
+        @for (item of items(); track $index) {
+          <app-item-row [item]="item" />
+        }
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>B) Pure vs impure pipes</h3>
+    <p class="hint">
+      Both pipes receive the exact same string literal every render — its reference never changes.
+    </p>
+    <button type="button" (click)="triggerCd()">Trigger CD (unrelated) — {{ unrelatedClicks() }}</button>
+    <p class="value">pure: "{{ 'angular' | expensivePure }}" — called {{ pureCalls }} times</p>
+    <p class="value">impure: "{{ 'angular' | expensiveImpure }}" — called {{ impureCalls }} times</p>
+    <p class="hint">
+      The pure pipe's count should stay flat after the first render. The impure one climbs on every
+      single change-detection pass — this app-wide, not just from this button.
+    </p>
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>C) NgOptimizedImage</h3>
+    <p class="hint">
+      <code>ngSrc</code> (not <code>src</code>) opts an image into Angular's optimizations: automatic
+      lazy-loading below the fold, and dev-mode warnings if you forget <code>width</code>/
+      <code>height</code> (which cause layout shift) or mark an above-the-fold image
+      <code>priority</code> for LCP.
+    </p>
+    <img
+      ngSrc="https://picsum.photos/seed/angular/240/160"
+      width="240"
+      height="160"
+      priority
+      alt="Random placeholder"
+      class="optimized-img"
+    />
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>D) Memoization via computed()</h3>
+    <p class="hint">
+      Both compute "primes below n" — a deliberately non-trivial loop — from the same signal
+      <code>n</code>.
+    </p>
+    <div class="row">
+      <button type="button" (click)="bumpN()">Increase n (currently {{ n() }})</button>
+      <button type="button" (click)="triggerCd()">Trigger CD without changing n</button>
+    </div>
+    <p class="value">computed() result: {{ primeCountMemo() }} — recomputed {{ computeCalls }} times</p>
+    <p class="value">plain method result: {{ primeCountPlain() }} — recomputed {{ plainCalls }} times</p>
+    <p class="hint">
+      "Increase n" bumps both counters. "Trigger CD without changing n" only bumps the plain method's
+      — <code>computed()</code> is memoized: it skips recomputing when none of its dependencies changed.
+    </p>
+  </div>
+</section>

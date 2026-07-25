@@ -1,0 +1,51 @@
+<!-- ============================================================
+  MODULE 1.2 — Interpolation & Property Binding
+
+  {{ }}         = interpolation (text output)
+  [prop]="val"  = property binding (DOM property ← class field)
+  ============================================================ -->
+
+<section class="profile-card">
+
+  <!-- [src] and [alt] are property bindings — Angular sets img.src / img.alt -->
+  <img [src]="avatarUrl" [alt]="name" class="avatar" />
+
+  <div class="info">
+    <!-- {{ name }} is interpolation — outputs the string value of `name` -->
+    <h2 [style.color]="themeColor">{{ name }}</h2>
+
+    <!-- [class.verified] adds the CSS class when isVerified is truthy -->
+    <span class="badge" [class.verified]="isVerified">
+      {{ isVerified ? '✅ Verified' : 'Unverified' }}
+    </span>
+
+    <p class="role">{{ role }}</p>
+    <p class="bio">{{ bio }}</p>
+
+    <!-- Getter works just like a field in the template -->
+    <p class="meta">{{ memberSince }}</p>
+
+    <!-- Expression inside {{ }} — any JS expression is valid -->
+    <p class="meta">Account age: {{ 2025 - joinYear }} year(s)</p>
+
+    <!-- [href] property binding on an anchor -->
+    <a [href]="websiteUrl" target="_blank" rel="noopener">Visit Angular Docs</a>
+
+    <!-- [disabled] binding — button is disabled when isOffline is true -->
+    <button [disabled]="isOffline" class="btn">
+      {{ isOffline ? 'Offline' : 'Send Message' }}
+    </button>
+  </div>
+
+</section>
+
+<!-- ── EXPERIMENT GUIDE ─────────────────────────────────────────
+  Try these changes in profile-card.component.ts and save to see
+  hot-reload in action:
+
+  1. Change `name` to your full name  → both {{ name }} and [alt] update
+  2. Set `isVerified = false`          → badge text + class changes
+  3. Set `isOffline = true`            → button becomes disabled
+  4. Change `themeColor = '#1976d2'`   → name turns blue (Angular Material blue)
+  5. Add a new field `age = 25` and display it with {{ age }} in the template
+────────────────────────────────────────────────────────────────── -->

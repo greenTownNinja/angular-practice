@@ -1,0 +1,43 @@
+<section class="demo">
+  <h2>5.1 Signals Core</h2>
+  <p class="hint">
+    <code>signal()</code> holds state, <code>computed()</code> derives from it (cached), and
+    <code>effect()</code> reacts to changes. Note nothing is wired manually — computeds and the effect
+    re-run automatically because they <em>read</em> the signals they depend on.
+  </p>
+
+  <div class="block">
+    <h3>signal() + update()</h3>
+    <div class="row">
+      <button type="button" (click)="decrement()">−</button>
+      <span class="value">qty: {{ quantity() }}</span>
+      <button type="button" (click)="increment()">+</button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>signal() + set()</h3>
+    <div class="row">
+      <button type="button" (click)="setPrice(10)">$10</button>
+      <button type="button" (click)="setPrice(30)">$30</button>
+      <button type="button" (click)="setPrice(60)">$60</button>
+      <span class="value">unit price: ${{ unitPrice() }}</span>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>computed() (derived + cached)</h3>
+    <p>subtotal: <strong>${{ subtotal() }}</strong></p>
+    <p>discount (10% over $50): <strong>${{ discount() }}</strong></p>
+    <p>total: <strong>${{ total() }}</strong></p>
+  </div>
+
+  <div class="block">
+    <h3>effect() log (most recent first)</h3>
+    <ul class="log">
+      @for (line of effectLog(); track $index) {
+        <li>{{ line }}</li>
+      }
+    </ul>
+  </div>
+</section>

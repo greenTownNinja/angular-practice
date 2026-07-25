@@ -1,0 +1,31 @@
+<section class="demo">
+  <h2>2.4 Content Projection</h2>
+
+  <div class="row">
+    <div class="col">
+      <h3>A) Single-slot (&#64;ng-content)</h3>
+      <app-card title="Todo - Viswa's list">
+        <ul>
+          <li>Buy milk</li>
+          <li>Walk the dog</li>
+          <li>Walk the cat</li>
+          <li>Walk the cow</li>
+        </ul>
+        <button>Add item</button>
+      </app-card>
+
+      <app-card title="Quote">
+        <blockquote>"Talk is cheap. Show me the code." — Linus Torvalds</blockquote>
+      </app-card>
+    </div>
+
+    <div class="col">
+      <h3>B) Multi-slot (named &#64;ng-content select)</h3>
+      <app-panel>
+        <span panel-header>Account settings</span>
+        <p>Update your email, password, and notification preferences.</p>
+        <small panel-footer>Last saved 2 minutes ago</small>
+      </app-panel>
+    </div>
+  </div>
+</section>

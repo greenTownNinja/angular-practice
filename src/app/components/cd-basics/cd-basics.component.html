@@ -1,0 +1,28 @@
+<section class="demo">
+  <h2>7.2 Change Detection Basics</h2>
+  <p class="hint">
+    Each <code>&lt;app-check-counter&gt;</code> below counts how many times <em>its own</em> view was
+    checked, via a getter read from its template. None of these counters are bound to
+    <code>unrelatedClicks</code> or <code>tickCount</code> — yet watch what happens when you trigger
+    either one.
+  </p>
+
+  <div class="controls">
+    <button type="button" (click)="onUnrelatedClick()">
+      Click me (unrelated) — {{ unrelatedClicks() }}
+    </button>
+    <span class="value">background ticker (every 2s): {{ tickCount }}</span>
+  </div>
+
+  <p class="hint">
+    The default strategy means: on <em>any</em> event Zone.js notices anywhere in the app — a click, a
+    timer, an HTTP response — Angular walks the whole component tree from the root and checks every
+    component's bindings, not just the one that triggered the event.
+  </p>
+
+  <div class="counters">
+    <app-check-counter label="Counter A" />
+    <app-check-counter label="Counter B" />
+    <app-check-counter label="Counter C" />
+  </div>
+</section>

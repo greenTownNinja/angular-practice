@@ -1,0 +1,13 @@
+<section class="page">
+  <h2>Users</h2>
+  <p>Each link passes a route param (<code>:id</code>) and a query param (<code>tab</code>).</p>
+  <ul>
+    @for (user of users; track user.id) {
+      <li>
+        <a [routerLink]="['/level-3/params', user.id]" [queryParams]="{ tab: 'profile' }">{{ user.name }}</a>
+        &mdash;
+        <a [routerLink]="['/level-3/params', user.id]" [queryParams]="{ tab: 'settings' }">settings</a>
+      </li>
+    }
+  </ul>
+</section>

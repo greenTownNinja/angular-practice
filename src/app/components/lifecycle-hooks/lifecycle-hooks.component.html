@@ -1,0 +1,32 @@
+<section class="demo">
+  <h2>7.1 Lifecycle Hooks</h2>
+  <p class="hint">
+    The child below implements all six hooks and emits its name each time one fires. Watch the log's
+    order on first render, then again after each action.
+  </p>
+
+  <div class="controls">
+    <button type="button" (click)="changeValue()" [disabled]="!showChild()">
+      Change input (value: {{ value() }})
+    </button>
+    <button type="button" (click)="toggleChild()">
+      {{ showChild() ? 'Destroy child' : 'Recreate child' }}
+    </button>
+    <button type="button" (click)="clearLog()">Clear log</button>
+  </div>
+
+  @if (showChild()) {
+    <app-lifecycle-child [value]="value()" (hook)="onHook($event)">
+      <p>I'm projected content — ngAfterContentInit fires once this exists.</p>
+    </app-lifecycle-child>
+  }
+
+  <div class="block">
+    <h3>Hook call log (most recent first)</h3>
+    <ul class="log">
+      @for (entry of log(); track entry) {
+        <li>{{ entry }}</li>
+      }
+    </ul>
+  </div>
+</section>

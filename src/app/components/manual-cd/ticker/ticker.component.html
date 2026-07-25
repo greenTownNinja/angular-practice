@@ -1,0 +1,6 @@
+<div class="ticker" [class.detached]="!attached">
+  <strong>${{ price }}</strong>
+  <span>raw feed updates: {{ rawUpdates }}</span>
+  <span>painted: {{ renderCount }} times</span>
+  <span class="status">{{ attached ? 'attached to CD tree' : 'DETACHED from CD tree' }}</span>
+</div>

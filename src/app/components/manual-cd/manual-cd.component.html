@@ -1,0 +1,43 @@
+<section class="demo">
+  <h2>7.4 markForCheck / detectChanges / detach</h2>
+  <p class="hint">
+    The ticker's price feed runs on a <code>setInterval</code> started via
+    <code>NgZone.runOutsideAngular()</code> — Zone.js never sees it, so it can't trigger Angular's
+    change detection on its own. "raw feed updates" (the real underlying data) and "painted" (what
+    actually reached the DOM) will diverge — that gap is the whole point.
+  </p>
+
+  <app-ticker />
+
+  <div class="block">
+    <h3>A) detectChanges() — synchronous, immediate</h3>
+    <button type="button" (click)="renderNow()">Render now</button>
+    <p class="hint">
+      Runs change detection on the ticker right this instant and paints the current price — unlike
+      <code>markForCheck()</code> (7.3), which only schedules a check for Angular's next tick.
+    </p>
+  </div>
+
+  <div class="block">
+    <h3>B) detach() / reattach()</h3>
+    <div class="row">
+      <button type="button" (click)="detach()">Detach</button>
+      <button type="button" (click)="reattach()">Reattach</button>
+    </div>
+    <p class="hint">
+      While detached, the ticker is skipped entirely by Angular's normal tree walk — "Render now"
+      still works (manual <code>detectChanges()</code> bypasses the attach state), but ordinary
+      app-wide triggers won't touch it.
+    </p>
+  </div>
+
+  <div class="block">
+    <h3>C) Prove it: an unrelated trigger elsewhere</h3>
+    <button type="button" (click)="onUnrelatedClick()">Click me (unrelated) — {{ unrelatedClicks() }}</button>
+    <p class="hint">
+      Detach the ticker, click this a few times, then click "Render now" once — the price will jump
+      to reflect everything the feed accumulated while the ticker was invisible to Angular, all
+      painted in that one manual call.
+    </p>
+  </div>
+</section>

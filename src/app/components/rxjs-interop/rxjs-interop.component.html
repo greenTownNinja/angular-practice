@@ -1,0 +1,36 @@
+<section class="demo">
+  <h2>5.3 async pipe &amp; interop</h2>
+
+  <div class="block">
+    <h3>A) async pipe</h3>
+    <p class="hint">
+      <code>counter$ | async</code> subscribes when the view renders and unsubscribes when it's
+      destroyed — no manual <code>Subscription</code> bookkeeping.
+    </p>
+    <p class="value">count: {{ counter$ | async }}</p>
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>B) toSignal()</h3>
+    <p class="hint">
+      Same shape of Observable, converted once to a signal. Call it like any signal — and it composes
+      with <code>computed()</code> (see the doubled value below).
+    </p>
+    <p class="value">tickerSignal: {{ tickerSignal() }} · doubled (computed): {{ tickerDoubled() }}</p>
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>C) toObservable() — the reverse bridge</h3>
+    <p class="hint">
+      <code>searchTerm</code> is a plain signal bound via <code>ngModel</code>.
+      <code>toObservable()</code> turns it into a stream so RxJS operators (<code>debounceTime</code>,
+      <code>map</code>) apply, then <code>toSignal()</code> bridges the result back for the template.
+    </p>
+    <input [(ngModel)]="searchTerm" placeholder="Type something…" />
+    <p class="value">debounced + uppercased: {{ debouncedUpper() }}</p>
+  </div>
+</section>

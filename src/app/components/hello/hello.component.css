@@ -1,0 +1,23 @@
+/* These styles are SCOPED to this component only (view encapsulation). */
+.card {
+  max-width: 480px;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-family: system-ui, sans-serif;
+}
+.card h2 {
+  margin-top: 0;
+  color: #dd0031; /* Angular red */
+}
+.hint {
+  font-size: 0.85rem;
+  color: #666;
+}
+code {
+  background: #f4f4f4;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}

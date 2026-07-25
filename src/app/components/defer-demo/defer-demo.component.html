@@ -1,0 +1,60 @@
+<section class="demo">
+  <h2>8.3 &#64;defer blocks</h2>
+  <p class="hint">
+    Each block below lazy-loads <code>DeferredContentComponent</code> — its JS chunk isn't fetched at
+    all until the trigger fires. <code>&#64;placeholder</code> shows before that; <code>&#64;loading</code>
+    shows while the chunk is downloading (a <code>minimum</code> is set below so it's visible even on
+    a fast local connection); <code>&#64;error</code> would show if the import failed.
+  </p>
+
+  <div class="block">
+    <h3>A) on interaction</h3>
+    <p class="hint">Loads only once you click the placeholder itself.</p>
+    @defer (on interaction) {
+      <app-deferred-content label="on interaction" />
+    } @placeholder {
+      <button type="button" class="placeholder-btn">Click to load this widget</button>
+    } @loading (minimum 400ms) {
+      <p class="loading">Loading…</p>
+    } @error {
+      <p class="error">Failed to load.</p>
+    }
+  </div>
+
+  <div class="block">
+    <h3>B) on timer(3s)</h3>
+    <p class="hint">Loads automatically 3 seconds after this block first renders.</p>
+    @defer (on timer(3s)) {
+      <app-deferred-content label="on timer(3s)" />
+    } @placeholder {
+      <p class="placeholder-text">Waiting for the 3s timer…</p>
+    } @loading (minimum 400ms) {
+      <p class="loading">Loading…</p>
+    }
+  </div>
+
+  <div class="block">
+    <h3>C) on idle</h3>
+    <p class="hint">Loads as soon as the browser reports it's idle — usually almost immediately.</p>
+    @defer (on idle) {
+      <app-deferred-content label="on idle" />
+    } @placeholder {
+      <p class="placeholder-text">Waiting for browser idle…</p>
+    } @loading (minimum 400ms) {
+      <p class="loading">Loading…</p>
+    }
+  </div>
+
+  <div class="block">
+    <h3>D) on viewport</h3>
+    <p class="hint">Scroll down — this loads only once its placeholder scrolls into view.</p>
+    <div class="spacer">↓ keep scrolling ↓</div>
+    @defer (on viewport) {
+      <app-deferred-content label="on viewport" />
+    } @placeholder (minimum 1000ms) {
+      <p class="placeholder-text">Not visible yet — scroll me into view.</p>
+    } @loading (minimum 400ms) {
+      <p class="loading">Loading…</p>
+    }
+  </div>
+</section>

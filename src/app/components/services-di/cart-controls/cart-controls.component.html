@@ -1,0 +1,7 @@
+<div class="controls">
+  @for (item of catalog; track item.name) {
+    <button type="button" (click)="add(item)">Add {{ item.name }} (${{ item.price }})</button>
+  }
+  <button type="button" (click)="removeLast()">Remove last</button>
+  <button type="button" (click)="clear()">Clear</button>
+</div>

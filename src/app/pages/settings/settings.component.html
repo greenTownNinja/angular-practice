@@ -1,0 +1,12 @@
+<section class="page">
+  <h2>Settings</h2>
+  <p>This whole page (and each tab below) is lazy-loaded via <code>loadComponent</code>.</p>
+
+  <nav class="settings-tabs">
+    <a routerLink="profile" routerLinkActive="active">Profile</a>
+    <a routerLink="account" routerLinkActive="active">Account</a>
+  </nav>
+
+  <!-- Nested router-outlet: renders whichever child route (profile/account) is active. -->
+  <router-outlet />
+</section>

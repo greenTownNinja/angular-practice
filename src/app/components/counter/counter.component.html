@@ -1,0 +1,78 @@
+<!-- ============================================================
+  MODULE 1.3 — Event Binding
+
+  (event)="method()"      → call a method on DOM event
+  (event)="method($event)"→ also pass the native event object
+  ============================================================ -->
+
+<section class="card">
+  <h2>1.3 — Event Binding</h2>
+
+  <!-- ── DEMO 1: Click events ──────────────────────────────── -->
+  <div class="demo-block">
+    <h3>Click Events <code>(click)</code></h3>
+
+    <div class="counter-row">
+      <!-- (click) binds the button click to a class method -->
+      <button (click)="decrement()" class="btn secondary">− Decrement</button>
+
+      <span class="count" [class.positive]="count > 0" [class.negative]="count < 0">
+        {{ count }}
+      </span>
+
+      <button (click)="increment()" class="btn primary">+ Increment</button>
+    </div>
+
+    <!-- step control: inline expression in the binding -->
+    <div class="step-row">
+      <label>Step:</label>
+      <button (click)="step = 1"  [class.active]="step === 1">1</button>
+      <button (click)="step = 5"  [class.active]="step === 5">5</button>
+      <button (click)="step = 10" [class.active]="step === 10">10</button>
+    </div>
+
+    <!-- (click) can call any method or even an inline statement -->
+    <button (click)="reset()" class="btn reset">Reset to 0</button>
+  </div>
+
+  <!-- ── DEMO 2: Input event ───────────────────────────────── -->
+  <div class="demo-block">
+    <h3>Input Event <code>(input)</code></h3>
+    <p class="hint">Fires on every keystroke. <code>$event.target.value</code> is the typed string.</p>
+
+    <input
+      type="text"
+      placeholder="Type something…"
+      (input)="onInput($event)"
+      class="text-input"
+    />
+    <!-- Mirror updates in real time without any two-way binding -->
+    <p class="mirror">You typed: <strong>{{ liveText || '…' }}</strong>  ({{ liveText.length }} chars)</p>
+  </div>
+
+  <!-- ── DEMO 3: Keyboard event ────────────────────────────── -->
+  <div class="demo-block">
+    <h3>Keyboard Event <code>(keydown)</code></h3>
+    <p class="hint">
+      <code>(keydown)</code> catches every key.<br>
+      <code>(keydown.enter)</code> is Angular's key-filter shorthand — only fires on Enter.
+    </p>
+
+    <input
+      type="text"
+      placeholder="Press any key…"
+      (keydown.enter)="onKey($event)"
+      class="text-input"
+    />
+    <p class="mirror">Last key pressed: <strong>{{ lastKey || '—' }}</strong></p>
+  </div>
+
+</section>
+
+<!-- ── EXPERIMENT GUIDE ─────────────────────────────────────────
+  1. Click +/− buttons → count changes, colour flips positive/negative
+  2. Click step buttons (1 / 5 / 10) → increment jumps by that amount
+  3. Type in the first input → mirror updates live (no two-way binding yet)
+  4. In counter.component.ts, change `step = 1` to `step = 5` as the default
+  5. Replace (keydown) with (keydown.enter) → handler fires only on Enter key
+────────────────────────────────────────────────────────────────── -->

@@ -1,0 +1,15 @@
+<!-- CHILD template — receives `task` via @Input, fires events via @Output -->
+<div class="task-item" [class.done]="task.done" [class]="'priority-' + task.priority">
+
+  <span class="priority-dot" [title]="task.priority + ' priority'"></span>
+
+  <!-- Clicking the checkbox fires the toggle @Output to the parent -->
+  <input type="checkbox" [checked]="task.done" (change)="onToggle()" />
+
+  <span class="task-title">{{ task.title }}</span>
+
+  <span class="badge" [class]="'badge-' + task.priority">{{ task.priority }}</span>
+
+  <!-- Clicking remove fires the remove @Output to the parent -->
+  <button class="remove-btn" (click)="onRemove()" title="Remove">✕</button>
+</div>

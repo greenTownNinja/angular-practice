@@ -1,0 +1,11 @@
+<section class="demo">
+  <h2>4.1 Services &amp; &#64;inject()</h2>
+  <p class="hint">
+    These are sibling components with no &#64;Input/&#64;Output between them. Both inject the same
+    <code>CartService</code> singleton (<code>providedIn: 'root'</code>), so a change in one is instantly visible in the other.
+  </p>
+  <div class="row">
+    <app-cart-controls />
+    <app-cart-summary />
+  </div>
+</section>

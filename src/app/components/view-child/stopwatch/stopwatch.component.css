@@ -1,0 +1,19 @@
+.stopwatch {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-family: monospace;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.time {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.status {
+  color: #666;
+  font-size: 0.85rem;
+}

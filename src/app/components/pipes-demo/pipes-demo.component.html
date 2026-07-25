@@ -1,0 +1,174 @@
+<!-- ============================================================
+  MODULE 1.6 — Pipes
+  Syntax:  {{ value | pipeName:arg1:arg2 }}
+  ============================================================ -->
+
+<section class="card">
+  <h2>1.6 — Pipes</h2>
+
+  <!-- ── DATE PIPE ─────────────────────────────────────────── -->
+  <div class="demo-block">
+    <h3>date</h3>
+    <table class="pipe-table">
+      <tr>
+        <td><code>date</code></td>
+        <td>{{ today | date }}</td>
+      </tr>
+      <tr>
+        <td><code>date:'short'</code></td>
+        <td>{{ today | date:'short' }}</td>
+      </tr>
+      <tr>
+        <td><code>date:'fullDate'</code></td>
+        <td>{{ today | date:'fullDate' }}</td>
+      </tr>
+      <tr>
+        <td><code>date:'dd/MM/yyyy'</code></td>
+        <td>{{ today | date:'dd/MM/yyyy' }}</td>
+      </tr>
+      <tr>
+        <td><code>date:'HH:mm:ss'</code></td>
+        <td>{{ today | date:'HH:mm:ss' }}</td>
+      </tr>
+      <tr>
+        <td><code>birthday | date:'MMMM d, y'</code></td>
+        <td>{{ birthday | date:'MMMM d, y' }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ── NUMBER / CURRENCY / PERCENT ───────────────────────── -->
+  <div class="demo-block">
+    <h3>number · currency · percent</h3>
+    <table class="pipe-table">
+      <tr>
+        <td><code>number</code></td>
+        <td>{{ pi | number }}</td>
+      </tr>
+      <tr>
+        <td><code>number:'1.2-4'</code></td>
+        <td>{{ pi | number:'1.2-4' }}</td>
+      </tr>
+      <tr>
+        <td><code>currency</code></td>
+        <td>{{ price | currency }}</td>
+      </tr>
+      <tr>
+        <td><code>currency:'INR':'symbol'</code></td>
+        <td>{{ price | currency:'INR':'symbol' }}</td>
+      </tr>
+      <tr>
+        <td><code>currency:'EUR':'code':'1.0-0'</code></td>
+        <td>{{ price | currency:'EUR':'code':'1.0-0' }}</td>
+      </tr>
+      <tr>
+        <td><code>percent</code></td>
+        <td>{{ discount | percent }}</td>
+      </tr>
+      <tr>
+        <td><code>percent:'1.1-2'</code></td>
+        <td>{{ discount | percent:'1.1-2' }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ── TEXT PIPES ────────────────────────────────────────── -->
+  <div class="demo-block">
+    <h3>uppercase · lowercase · titlecase</h3>
+    <table class="pipe-table">
+      <tr>
+        <td><code>uppercase</code></td>
+        <td>{{ title | uppercase }}</td>
+      </tr>
+      <tr>
+        <td><code>lowercase</code></td>
+        <td>{{ title | lowercase }}</td>
+      </tr>
+      <tr>
+        <td><code>titlecase</code></td>
+        <td>{{ title | titlecase }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ── SLICE PIPE ────────────────────────────────────────── -->
+  <div class="demo-block">
+    <h3>slice — works on strings and arrays</h3>
+    <table class="pipe-table">
+      <tr>
+        <td><code>title | slice:0:7</code></td>
+        <td>{{ title | slice:0:7 }}</td>
+      </tr>
+      <tr>
+        <td><code>languages | slice:0:3</code></td>
+        <td>{{ languages | slice:0:3 }}</td>
+      </tr>
+      <tr>
+        <td><code>languages | slice:-2</code></td>
+        <td>{{ languages | slice:-2 }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ── JSON PIPE ─────────────────────────────────────────── -->
+  <div class="demo-block">
+    <h3>json — great for debugging objects</h3>
+    <pre class="json-box">{{ user | json }}</pre>
+  </div>
+
+  <!-- ── CHAINING PIPES ────────────────────────────────────── -->
+  <div class="demo-block">
+    <h3>Chaining pipes with <code>|</code></h3>
+    <table class="pipe-table">
+      <tr>
+        <td><code>title | slice:0:7 | uppercase</code></td>
+        <td>{{ title | slice:0:7 | uppercase }}</td>
+      </tr>
+      <tr>
+        <td><code>today | date:'fullDate' | uppercase</code></td>
+        <td>{{ today | date:'fullDate' | uppercase }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ── CUSTOM PIPE ───────────────────────────────────────── -->
+  <div class="demo-block">
+    <h3>Custom pipe — <code>truncate</code></h3>
+    <p class="hint">Defined in <code>src/app/pipes/truncate.pipe.ts</code></p>
+    <table class="pipe-table">
+      <tr>
+        <td><code>truncate</code> (default 50)</td>
+        <td>{{ longText | truncate }}</td>
+      </tr>
+      <tr>
+        <td><code>truncate:30</code></td>
+        <td>{{ longText | truncate:30 }}</td>
+      </tr>
+      <tr>
+        <td><code>truncate:40:'→'</code></td>
+        <td>{{ longText | truncate:40:' →' }}</td>
+      </tr>
+      <tr>
+        <td><code>reverse</code></td>
+        <td>{{ title | reverse }}</td>
+      </tr>
+    </table>
+    <details class="source">
+      <summary>View truncate pipe source</summary>
+      <pre>{{ "transform(value, limit=50, suffix='...') {\n  if (!value) return '';\n  return value.length <= limit\n    ? value\n    : value.slice(0, limit) + suffix;\n}" }}</pre>
+    </details>
+  </div>
+
+</section>
+
+<!-- ── EXPERIMENT GUIDE ─────────────────────────────────────────
+  1. Change `price` in the .ts file → all currency rows update instantly
+  2. Try date:'medium', 'longDate', 'shortTime' as format strings
+  3. number format string '1.2-4' means:
+       1   = minimum integer digits
+       .2  = minimum fraction digits
+       -4  = maximum fraction digits
+  4. Add a new custom pipe: ng generate pipe pipes/reverse
+     Implement: return value.split('').reverse().join('')
+     Use it: {{ title | reverse }}
+────────────────────────────────────────────────────────────────── -->

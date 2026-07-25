@@ -1,0 +1,10 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+}

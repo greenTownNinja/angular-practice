@@ -1,0 +1,41 @@
+<section class="demo">
+  <h2>2.3 Template Reference Vars &amp; &#64;ViewChild</h2>
+
+  <div class="block">
+    <h3>A) Plain template reference variable</h3>
+    <p class="hint">
+      <code>#nameInput</code> names the element right in the template — no class code needed to read it.
+    </p>
+    <input #nameInput type="text" placeholder="Type your name" />
+    <button (click)="greet(nameInput.value)">Greet</button>
+    <p>Chars typed: {{ nameInput.value.length }}</p>
+    @if (greeting()) {
+      <p class="greeting">{{ greeting() }}</p>
+    }
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>B) &#64;ViewChild on a DOM element</h3>
+    <p class="hint">
+      This button is outside the input's scope, so only the class (via <code>&#64;ViewChild('focusTarget')</code>) can reach it.
+    </p>
+    <input #focusTarget type="text" placeholder="I get focused from the class" />
+    <!-- <button (click)="focusTheInput()">Focus the input</button> -->
+    <button (click)="focusTarget.focus()">Focus the input</button>
+  </div>
+
+  <hr />
+
+  <div class="block">
+    <h3>C) &#64;ViewChild on a child component</h3>
+    <p class="hint">Parent calls the child's public methods directly — no &#64;Input/&#64;Output round trip.</p>
+    <app-stopwatch />
+    <div class="controls">
+      <button (click)="start()">Start</button>
+      <button (click)="pause()">Pause</button>
+      <button (click)="reset()">Reset</button>
+    </div>
+  </div>
+</section>

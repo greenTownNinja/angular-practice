@@ -1,0 +1,79 @@
+<section class="demo">
+  <h2>6.2 Reactive Forms</h2>
+  <p class="hint">
+    Same form as 6.1, built the other way: the shape and validators are defined once in the class via
+    <code>FormBuilder</code>, and the template just binds to controls that already exist
+    (<code>formControlName</code> instead of scattered <code>ngModel</code> + attribute validators).
+  </p>
+
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="form">
+    <div class="field">
+      <label for="r-name">Name (required, min 3 chars)</label>
+      <input id="r-name" formControlName="name" />
+      @if (name.invalid && (name.touched || name.dirty)) {
+        <p class="error">
+          @if (name.errors?.['required']) {
+            Name is required.
+          } @else if (name.errors?.['minlength']) {
+            Needs at least 3 characters.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="r-email">Email (required, valid format)</label>
+      <input id="r-email" type="email" formControlName="email" />
+      @if (email.invalid && (email.touched || email.dirty)) {
+        <p class="error">
+          @if (email.errors?.['required']) {
+            Email is required.
+          } @else if (email.errors?.['email']) {
+            Not a valid email address.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="r-password">Password (required, min 6 chars)</label>
+      <input id="r-password" type="password" formControlName="password" />
+      @if (password.invalid && (password.touched || password.dirty)) {
+        <p class="error">
+          @if (password.errors?.['required']) {
+            Password is required.
+          } @else if (password.errors?.['minlength']) {
+            Needs at least 6 characters.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field checkbox">
+      <label>
+        <input type="checkbox" formControlName="agree" />
+        I agree to the terms
+      </label>
+      @if (agree.invalid && (agree.touched || agree.dirty)) {
+        <p class="error">You must agree to continue.</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="signupForm.invalid">Sign up</button>
+  </form>
+
+  <div class="block">
+    <h3>Live form state</h3>
+    <p class="value">
+      valid: {{ signupForm.valid }} · invalid: {{ signupForm.invalid }} · dirty: {{ signupForm.dirty }} ·
+      touched: {{ signupForm.touched }}
+    </p>
+  </div>
+
+  @if (submitted(); as result) {
+    <div class="block success">
+      <h3>Submitted</h3>
+      <p>{{ result.name }} ({{ result.email }}) — agreed: {{ result.agree }}</p>
+    </div>
+  }
+</section>

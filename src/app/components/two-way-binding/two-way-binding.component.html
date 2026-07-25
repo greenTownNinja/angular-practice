@@ -1,0 +1,98 @@
+<!-- ============================================================
+  MODULE 1.4 — Two-way Binding
+
+  [(ngModel)]="field"  → syncs input value ↔ class field in both directions.
+  Requires FormsModule imported in the component.
+  ============================================================ -->
+
+<section class="card">
+  <h2>1.4 — Two-way Binding <code>[(ngModel)]</code></h2>
+
+  <div class="form-grid">
+
+    <!-- TEXT INPUT ─────────────────────────────────────────────
+      Typing in the box updates `username` immediately.
+      Changing `username` in the class would update the box.       -->
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text"
+             [(ngModel)]="username"
+             placeholder="Enter username" />
+    </div>
+
+    <!-- EMAIL INPUT ────────────────────────────────────────────── -->
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email"
+             [(ngModel)]="email"
+             placeholder="Enter email" />
+    </div>
+
+    <!-- NUMBER INPUT ───────────────────────────────────────────── -->
+    <div class="field">
+      <label for="age">Age</label>
+      <!-- ngModel on number input keeps the value as a string by default.
+           Use type="number" + ngModel; Angular coerces it automatically.  -->
+      <input id="age" name="age" type="number"
+             [(ngModel)]="age"
+             min="1" max="120" />
+    </div>
+
+    <!-- COLOR PICKER ───────────────────────────────────────────── -->
+    <div class="field">
+      <label for="color">Favourite colour</label>
+      <input id="color" name="color" type="color"
+             [(ngModel)]="favoriteColor" />
+      <span class="color-preview" [style.background]="favoriteColor"></span>
+    </div>
+
+    <!-- SELECT / DROPDOWN ──────────────────────────────────────── -->
+    <div class="field">
+      <label for="level">Skill level</label>
+      <select id="level" name="level" [(ngModel)]="preferredLevel">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+
+    <!-- CHECKBOX ───────────────────────────────────────────────── -->
+    <div class="field checkbox-field">
+      <input id="terms" name="terms" type="checkbox"
+             [(ngModel)]="agreeToTerms" />
+      <label for="terms">I agree to the terms</label>
+    </div>
+
+  </div>
+
+  <!-- LIVE PREVIEW — updates as you type, no button needed -->
+  <div class="preview">
+    <h3>Live Preview</h3>
+    <p><strong>Name:</strong> {{ username || '—' }}</p>
+    <p><strong>Email:</strong> {{ email || '—' }}</p>
+    <p><strong>Age:</strong> {{ age }}</p>
+    <p>
+      <strong>Colour:</strong>
+      <span class="chip" [style.background]="favoriteColor">{{ favoriteColor }}</span>
+    </p>
+    <p><strong>Level:</strong> {{ preferredLevel }}</p>
+    <p><strong>Agreed:</strong> {{ agreeToTerms ? '✅ Yes' : '❌ No' }}</p>
+  </div>
+
+  <div class="summary">
+    <code>{{ summary }}</code>
+  </div>
+</section>
+
+<!-- ── EXPERIMENT GUIDE ─────────────────────────────────────────
+  1. Type in Username → preview updates live (both directions in sync)
+  2. Open DevTools console, set a breakpoint or add a log to `get summary()`
+     to see it re-compute on every keystroke.
+  3. Try removing FormsModule from the imports[] in the .ts file →
+     Angular throws: "Can't bind to 'ngModel' since it isn't a known property"
+     This is the most common beginner error — always import FormsModule.
+  4. [(ngModel)] = [ngModel] + (ngModelChange). Try expanding it manually:
+     Replace [(ngModel)]="username" with:
+       [ngModel]="username" (ngModelChange)="username = $event"
+     It behaves identically — that's all the banana-box syntax does.
+────────────────────────────────────────────────────────────────── -->

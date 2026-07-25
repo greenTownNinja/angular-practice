@@ -1,0 +1,18 @@
+.rating-card {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  min-width: 180px;
+}
+.rating-card h4 { margin: 0 0 0.5rem; font-size: 0.95rem; color: #333; }
+
+.stars { display: flex; gap: 0.2rem; font-size: 1.8rem; cursor: pointer; }
+
+.star { transition: transform 0.1s, color 0.1s; }
+.star.filled  { color: #f59e0b; }
+.star.hovered { color: #fbbf24; transform: scale(1.15); }
+.star.empty   { color: #d1d5db; }
+
+.summary { margin: 0.5rem 0 0; font-size: 0.82rem; font-weight: 600; color: #555; }
+.hint    { margin: 0.1rem 0 0; font-size: 0.75rem; color: #aaa; }

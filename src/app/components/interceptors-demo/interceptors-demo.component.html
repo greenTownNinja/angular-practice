@@ -1,0 +1,34 @@
+<section class="demo">
+  <h2>4.4 Interceptors</h2>
+  <p class="hint">
+    Three functional interceptors sit between <code>HttpClient</code> and the network:
+    <strong>auth</strong> (adds a token header), <strong>logging</strong> (times the call), and
+    <strong>error</strong> (logs failures). Every request below flows through all three — watch the log.
+  </p>
+
+  <div class="controls">
+    <button type="button" (click)="goodRequest()">Successful GET</button>
+    <button type="button" (click)="badRequest()">Failing GET (404)</button>
+    <button type="button" (click)="toggleAuth()">
+      {{ auth.loggedIn() ? 'Log out' : 'Log in' }}
+    </button>
+    <button type="button" (click)="clear()">Clear log</button>
+  </div>
+
+  <p class="status">
+    Auth status: <strong>{{ auth.loggedIn() ? 'logged in — requests carry a token' : 'logged out' }}</strong>
+  </p>
+
+  <h3>Interceptor log</h3>
+  @if (entries().length === 0) {
+    <p class="hint">No requests yet — click a button above.</p>
+  } @else {
+    <ul class="log">
+      @for (entry of entries(); track $index) {
+        <li [class.error]="entry.kind === 'error'">
+          <span class="time">{{ entry.time }}</span> {{ entry.message }}
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,32 @@
+<section class="demo">
+  <h2>7.5 Zoneless &amp; Signals CD</h2>
+  <p class="hint">
+    <code>provideZonelessChangeDetection()</code> is a bootstrap-level swap (in <code>app.config.ts</code>,
+    replacing <code>provideZoneChangeDetection()</code>) — it removes Zone.js from the whole app, so it
+    can't be toggled per-route here. What <em>can</em> be shown live, in this same app, is the mechanism
+    that makes zoneless mode possible in the first place: a <strong>signal write notifies Angular's
+    renderer directly</strong>, with no dependency on Zone.js noticing the async task that caused it.
+  </p>
+
+  <div class="ticker">
+    <strong>${{ price() }}</strong>
+    <span>raw feed updates: {{ rawUpdates() }}</span>
+  </div>
+
+  <div class="block">
+    <h3>Direct contrast with 7.4's ticker</h3>
+    <p class="hint">
+      This component is <code>OnPush</code>, its price feed runs via the exact same
+      <code>NgZone.runOutsideAngular()</code> timer as 7.4's ticker — and yet the value above updates
+      live, 10 times a second, with <strong>zero <code>ChangeDetectorRef</code> code</strong>. No
+      <code>markForCheck()</code>, no <code>detectChanges()</code>, no manual "Render now" button.
+    </p>
+    <p class="hint">
+      The difference is entirely <code>signal()</code> vs a plain field. A signal write schedules a
+      render through Angular's reactivity system itself — Zone.js was only ever one way to tell Angular
+      "something might have changed"; signals are a more precise one that doesn't need Zone.js at all.
+      That's why an all-signals app can safely drop Zone.js entirely via
+      <code>provideZonelessChangeDetection()</code> and lose nothing.
+    </p>
+  </div>
+</section>

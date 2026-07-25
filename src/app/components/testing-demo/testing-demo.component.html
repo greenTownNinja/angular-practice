@@ -1,0 +1,46 @@
+<section class="demo">
+  <h2>8.4 Testing</h2>
+  <p class="hint">
+    Unlike the other modules, this one isn't a page to click around — it's real spec files, run with
+    <code>ng test</code> (Karma + Jasmine). Run <code>npx ng test</code> in the terminal to see them
+    execute.
+  </p>
+
+  <div class="block">
+    <h3>Service test — CartService</h3>
+    <p class="path">src/app/services/cart.service.spec.ts</p>
+    <ul>
+      <li><code>TestBed.inject(CartService)</code> resolves the service through a fresh test injector.</li>
+      <li>Asserts on <code>items()</code> and the <code>computed()</code> <code>total()</code> directly — no DOM involved.</li>
+      <li>Covers add / removeLast (including the empty-cart edge case) / clear.</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>Component test — CounterComponent</h3>
+    <p class="path">src/app/components/counter/counter.component.spec.ts</p>
+    <ul>
+      <li>
+        <code>TestBed.configureTestingModule({{ '{' }} imports: [CounterComponent] {{ '}' }})</code> —
+        standalone components are imported directly, no test NgModule needed.
+      </li>
+      <li>Tests the class methods directly (<code>increment()</code>, <code>reset()</code>, …).</li>
+      <li>
+        Also drives the real DOM: <code>fixture.debugElement.query(By.css(...))</code> to find the
+        increment button, <code>triggerEventHandler('click')</code> to click it, then asserts the
+        rendered text updated — proving the template wiring, not just the class logic.
+      </li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>Also fixed</h3>
+    <p class="path">src/app/app.component.spec.ts</p>
+    <p>
+      The CLI-generated default spec was stale — it checked for an "Hello, angular-practice" h1 that
+      no longer exists after the app was restructured into the sidebar shell. Updated it to assert on
+      the current template instead, and added a <code>provideRouter</code> since the shell now uses
+      <code>routerLink</code>.
+    </p>
+  </div>
+</section>

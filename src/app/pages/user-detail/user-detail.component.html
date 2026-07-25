@@ -1,0 +1,7 @@
+<section class="page">
+  <h2>User Detail</h2>
+  <p>Route param <code>id</code>: <strong>{{ id() }}</strong></p>
+  <p>Resolved name (via <code>userResolver</code>): <strong>{{ user()?.name ?? 'not found' }}</strong></p>
+  <p>Query param <code>tab</code>: <strong>{{ tab() }}</strong></p>
+  <a routerLink="/level-3/params">&larr; Back to users</a>
+</section>

@@ -1,0 +1,46 @@
+<section class="demo">
+  <h2>7.3 OnPush Strategy</h2>
+  <p class="hint">
+    Both counters below use the same <code>ngDoCheck</code>-based counting mechanism from 7.2 — the
+    difference is entirely in <em>how often Angular decides to run change detection against them</em>.
+  </p>
+
+  <div class="pair">
+    <div>
+      <p class="label">Default strategy</p>
+      <app-check-counter label="Default" />
+    </div>
+    <div>
+      <p class="label">OnPush strategy</p>
+      <app-onpush-counter [data]="data" />
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>A) Unrelated event elsewhere in the app</h3>
+    <button type="button" (click)="onUnrelatedClick()">Click me (unrelated) — {{ unrelatedClicks() }}</button>
+    <p class="hint">Default's count climbs every click. OnPush's doesn't move — no &#64;Input changed, and the click didn't originate inside it.</p>
+  </div>
+
+  <div class="block">
+    <h3>B) Mutation vs reference replacement (the classic pitfall)</h3>
+    <div class="row">
+      <button type="button" (click)="mutateInPlace()">Mutate in place (data.value++)</button>
+      <button type="button" (click)="replaceReference()">Replace reference (new object)</button>
+    </div>
+    <p class="hint">
+      "Mutate in place" changes <code>data.value</code> but keeps the same object — OnPush's
+      <code>checks</code> won't increment and the displayed value goes stale. "Replace reference"
+      creates a new object, so OnPush notices and checks.
+    </p>
+  </div>
+
+  <div class="block">
+    <h3>C) Manual override: ChangeDetectorRef.markForCheck()</h3>
+    <button type="button" (click)="forceCheck()">Force OnPush to check</button>
+    <p class="hint">
+      Bypasses the reference check entirely — this is what <code>AsyncPipe</code> calls internally
+      whenever its source Observable emits.
+    </p>
+  </div>
+</section>

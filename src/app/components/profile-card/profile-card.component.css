@@ -1,0 +1,68 @@
+.profile-card {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  max-width: 520px;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-family: system-ui, sans-serif;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #dd0031;
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 99px;
+  background: #eee;
+  color: #555;
+}
+.badge.verified {
+  background: #e6f4ea;
+  color: #2e7d32;
+}
+
+.role  { margin: 0; font-weight: 600; color: #444; }
+.bio   { margin: 0; color: #555; font-size: 0.9rem; }
+.meta  { margin: 0; font-size: 0.8rem; color: #888; }
+
+a {
+  font-size: 0.85rem;
+  color: #1565c0;
+}
+
+.btn {
+  margin-top: 0.5rem;
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #dd0031;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}

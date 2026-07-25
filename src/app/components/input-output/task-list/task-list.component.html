@@ -1,0 +1,69 @@
+<!-- ============================================================
+  MODULE 2.1 — @Input / @Output
+
+  PARENT template. Key lines:
+    [task]="t"           → passes data DOWN to child via @Input
+    (toggle)="onToggle($event)"  → listens to child @Output
+    (remove)="onRemove($event)"  → listens to child @Output
+  ============================================================ -->
+
+<section class="card">
+  <h2>2.1 — &#64;Input / &#64;Output</h2>
+
+  <div class="flow-diagram">
+    <span class="box parent">Parent (task-list)</span>
+    <span class="arrow">— [task] →</span>
+    <span class="box child">Child (task-item)</span>
+    <span class="arrow">← (toggle/remove) —</span>
+    <span class="box parent">Parent updates</span>
+  </div>
+
+  <!-- Progress bar driven by parent state -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" [style.width.%]="tasks.length ? (doneCount / tasks.length) * 100 : 0"></div>
+  </div>
+  <p class="meta">{{ doneCount }} / {{ tasks.length }} done</p>
+
+  <!-- Last event log — updated by parent event handlers -->
+  @if (lastEvent) {
+    <p class="event-log">⚡ {{ lastEvent }}</p>
+  }
+
+  <!-- The list — each <app-task-item> is a child component instance.
+       [task]="t"        → @Input  — passes the task object down
+       (toggle)="..."    → @Output — parent handles the toggle event
+       (remove)="..."    → @Output — parent handles the remove event  -->
+  <div class="task-list">
+    @for (t of tasks; track t.id) {
+      <app-task-item
+        [task]="t"
+        (toggle)="onToggle($event)"
+        (remove)="onRemove($event)"
+      />
+    } @empty {
+      <p class="empty">All tasks removed. Add one below!</p>
+    }
+  </div>
+
+  <!-- Add task form — owned by parent, child knows nothing about this -->
+  <div class="add-row">
+    <input type="text" [(ngModel)]="newTitle" name="newTitle"
+           placeholder="New task…" (keydown.enter)="addTask()" />
+    <select [(ngModel)]="newPriority" name="newPriority">
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <button class="btn" (click)="addTask()">Add</button>
+  </div>
+</section>
+
+<!-- ── EXPERIMENT GUIDE ─────────────────────────────────────────
+  1. Check a task checkbox → child fires (toggle) → parent's onToggle() runs
+     → task.done flips → Angular passes updated [task] back to child → re-renders
+  2. Click ✕ on a task → child fires (remove) → parent filters the array
+  3. In task-item.component.ts, remove `required: true` from @Input — no error.
+     Add it back and remove [task] from the parent template — compile error!
+  4. The parent owns ALL state. The child only renders what it receives.
+     This is the "dumb component" / "smart component" pattern.
+────────────────────────────────────────────────────────────────── -->

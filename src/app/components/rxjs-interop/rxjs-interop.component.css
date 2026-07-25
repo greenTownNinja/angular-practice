@@ -1,0 +1,27 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.value {
+  font-family: monospace;
+  margin: 0;
+}
+
+input {
+  padding: 0.4rem;
+  max-width: 300px;
+}

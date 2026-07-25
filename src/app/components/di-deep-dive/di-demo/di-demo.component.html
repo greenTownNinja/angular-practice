@@ -1,0 +1,34 @@
+<section class="demo">
+  <h2>4.2 DI Deep Dive</h2>
+
+  <div class="block">
+    <h3>A) &#64;useValue</h3>
+    <p><code>APP_CONFIG</code> apiUrl: {{ config.apiUrl }}, theme: {{ config.theme }}</p>
+  </div>
+
+  <div class="block">
+    <h3>B) &#64;useClass</h3>
+    <p><code>GREETER</code> (currently PirateGreeter): {{ greeting }}</p>
+  </div>
+
+  <div class="block">
+    <h3>C) &#64;useFactory (depends on APP_CONFIG via `deps`)</h3>
+    <p><code>LOGGER</code>: {{ logLine }}</p>
+  </div>
+
+  <div class="block">
+    <h3>D) Hierarchical injectors</h3>
+    <p class="hint">
+      Root-provided <code>InstanceIdService</code> id: <strong>{{ rootId }}</strong> — this same id would show up
+      anywhere else in the app that injects it without a closer provider.
+    </p>
+    <p class="hint">
+      Each box below re-provides <code>InstanceIdService</code> in its own <code>providers</code> array, so every
+      instance gets a fresh id, different from the root id and from each other.
+    </p>
+    <div class="boxes">
+      <app-scoped-box label="Box A" />
+      <app-scoped-box label="Box B" />
+    </div>
+  </div>
+</section>
